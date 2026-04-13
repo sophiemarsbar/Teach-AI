@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TeachAI Hub</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',Arial,sans-serif;color:#1a1a2e;background:#fff}
+  a{text-decoration:none;color:inherit}
+
+  /* NAV */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;background:#fff;border-bottom:1px solid #e8f0fe;position:sticky;top:0;z-index:100}
+  .logo{display:flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:700;color:#2563eb}
+  .logo-icon{width:36px;height:36px;background:linear-gradient(135deg,#2563eb,#7c3aed);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;font-weight:800}
+  .nav-links{display:flex;gap:1.5rem;font-size:.95rem;color:#444}
+  .nav-links a:hover{color:#2563eb}
+  .nav-cta{background:#2563eb;color:#fff;padding:.5rem 1.2rem;border-radius:8px;font-size:.9rem;font-weight:600;transition:background .2s}
+  .nav-cta:hover{background:#1d4ed8}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,#eff6ff 0%,#faf5ff 50%,#fefce8 100%);padding:5rem 2rem 4rem;text-align:center}
+  .hero-badge{display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:.8rem;font-weight:600;padding:.35rem 1rem;border-radius:999px;margin-bottom:1.2rem;letter-spacing:.04em;text-transform:uppercase}
+  .hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.2;color:#0f172a;margin-bottom:1rem}
+  .hero h1 span{color:#2563eb}
+  .hero p{font-size:1.1rem;color:#475569;max-width:600px;margin:0 auto 2rem;line-height:1.7}
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .btn-primary{background:#2563eb;color:#fff;padding:.8rem 2rem;border-radius:10px;font-weight:700;font-size:1rem;transition:transform .15s,background .2s}
+  .btn-primary:hover{background:#1d4ed8;transform:translateY(-1px)}
+  .btn-secondary{background:#fff;color:#2563eb;padding:.8rem 2rem;border-radius:10px;font-weight:600;font-size:1rem;border:2px solid #2563eb;transition:transform .15s}
+  .btn-secondary:hover{transform:translateY(-1px)}
+  .hero-stats{display:flex;justify-content:center;gap:2.5rem;margin-top:3rem;flex-wrap:wrap}
+  .stat{text-align:center}
+  .stat-num{font-size:1.8rem;font-weight:800;color:#2563eb}
+  .stat-label{font-size:.85rem;color:#64748b;margin-top:.2rem}
+
+  /* SECTION COMMONS */
+  section{padding:4rem 2rem}
+  .section-label{text-align:center;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7c3aed;margin-bottom:.6rem}
+  .section-title{text-align:center;font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;color:#0f172a;margin-bottom:.8rem}
+  .section-sub{text-align:center;font-size:1rem;color:#64748b;max-width:560px;margin:0 auto 2.5rem}
+
+  /* HOW IT WORKS */
+  .how{background:#f8faff}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;max-width:900px;margin:0 auto}
+  .step{background:#fff;border:1px solid #e0e7ff;border-radius:16px;padding:1.5rem;text-align:center}
+  .step-num{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.3rem;font-weight:800;color:#fff}
+  .step-num.s1{background:#2563eb}
+  .step-num.s2{background:#7c3aed}
+  .step-num.s3{background:#f59e0b}
+  .step h3{font-size:1rem;font-weight:700;color:#0f172a;margin-bottom:.4rem}
+  .step p{font-size:.88rem;color:#64748b;line-height:1.5}
+
+  /* TOOLS GRID */
+  .tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.2rem;max-width:960px;margin:0 auto}
+  .tool-card{background:#fff;border:1.5px solid #e0e7ff;border-radius:14px;padding:1.2rem 1rem;text-align:center;transition:transform .2s,border-color .2s;cursor:pointer}
+  .tool-card:hover{transform:translateY(-3px);border-color:#2563eb}
+  .tool-icon{font-size:2.2rem;margin-bottom:.6rem;display:block}
+  .tool-name{font-size:.95rem;font-weight:700;color:#0f172a;margin-bottom:.3rem}
+  .tool-desc{font-size:.78rem;color:#64748b}
+  .tool-tag{display:inline-block;margin-top:.5rem;background:#eff6ff;color:#1d4ed8;font-size:.7rem;font-weight:600;padding:.2rem .6rem;border-radius:999px}
+
+  /* FEATURED VIDEO */
+  .featured{background:linear-gradient(135deg,#1e40af,#6d28d9);color:#fff;text-align:center}
+  .featured .section-label{color:#93c5fd}
+  .featured .section-title{color:#fff}
+  .featured .section-sub{color:#bfdbfe}
+  .video-placeholder{max-width:640px;margin:0 auto;background:rgba(255,255,255,.1);border:2px dashed rgba(255,255,255,.3);border-radius:16px;padding:3rem 2rem;cursor:pointer;transition:background .2s}
+  .video-placeholder:hover{background:rgba(255,255,255,.18)}
+  .play-btn{width:64px;height:64px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
+  .play-icon{width:0;height:0;border-style:solid;border-width:12px 0 12px 24px;border-color:transparent transparent transparent #2563eb;margin-left:4px}
+  .video-placeholder h3{font-size:1.1rem;font-weight:700;margin-bottom:.4rem}
+  .video-placeholder p{font-size:.88rem;opacity:.75}
+
+  /* WHY SECTION */
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;max-width:960px;margin:0 auto}
+  .why-card{background:#fff;border:1px solid #e0e7ff;border-radius:16px;padding:1.5rem}
+  .why-icon{font-size:1.8rem;margin-bottom:.8rem;display:block}
+  .why-card h3{font-size:1rem;font-weight:700;color:#0f172a;margin-bottom:.4rem}
+  .why-card p{font-size:.88rem;color:#64748b;line-height:1.5}
+
+  /* NEWSLETTER */
+  .newsletter{background:#f0fdf4;border-top:1px solid #bbf7d0;text-align:center}
+  .newsletter-form{display:flex;gap:.6rem;max-width:440px;margin:1.5rem auto 0;flex-wrap:wrap;justify-content:center}
+  .newsletter-form input{flex:1;min-width:200px;padding:.7rem 1rem;border:1.5px solid #86efac;border-radius:8px;font-size:.95rem;outline:none;color:#0f172a}
+  .newsletter-form input:focus{border-color:#22c55e}
+  .btn-green{background:#16a34a;color:#fff;padding:.7rem 1.4rem;border-radius:8px;font-weight:700;font-size:.95rem;border:none;cursor:pointer;transition:background .2s}
+  .btn-green:hover{background:#15803d}
+
+  /* FOOTER */
+  footer{background:#0f172a;color:#94a3b8;text-align:center;padding:2rem 1rem;font-size:.88rem}
+  footer strong{color:#e2e8f0}
+  footer .footer-links{display:flex;gap:1.5rem;justify-content:center;margin-bottom:1rem;flex-wrap:wrap}
+  footer .footer-links a{color:#94a3b8;transition:color .2s}
+  footer .footer-links a:hover{color:#60a5fa}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">T</div>
+    TeachAI Hub
+  </div>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Tools</a>
+    <a href="#">Contact</a>
+    <a href="#">About</a>
+  </div>
+  <a href="#" class="nav-cta">Browse Tutorials</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Free Resources for Educators</div>
+  <h1>Bring <span>AI Tools</span> Into<br>Your Classroom — Confidently</h1>
+  <p>Step-by-step instructional videos that teach educators how to use today's most powerful AI tools to save time, boost engagement, and enhance learning.</p>
+  <div class="hero-btns">
+    <a href="#" class="btn-primary">Browse Tutorials</a>
+    <a href="#" class="btn-secondary">Watch a Preview</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">6+</div><div class="stat-label">AI Tools Covered</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Free for Teachers</div></div>
+    <div class="stat"><div class="stat-num">K–12</div><div class="stat-label">All Grade Levels</div></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="section-label">How It Works</div>
+  <div class="section-title">Simple. Practical. Effective.</div>
+  <div class="section-sub">No tech background needed — just pick a tool, watch the video, and start using it in your class.</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num s1">1</div>
+      <h3>Browse a Tool</h3>
+      <p>Choose from our library of AI tools organized by subject and use case.</p>
+    </div>
+    <div class="step">
+      <div class="step-num s2">2</div>
+      <h3>Watch the Tutorial</h3>
+      <p>Follow along with our clear, educator-friendly instructional videos.</p>
+    </div>
+    <div class="step">
+      <div class="step-num s3">3</div>
+      <h3>Use It in Class</h3>
+      <p>Apply what you learned right away with practical classroom tips included.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section>
+  <div class="section-label">Featured Tools</div>
+  <div class="section-title">AI Tools We Cover</div>
+  <div class="section-sub">We break down the most popular AI platforms so you know exactly how to use them.</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <span class="tool-icon">🪄</span>
+      <div class="tool-name">MagicSchool AI</div>
+      <div class="tool-desc">Purpose-built AI tools designed just for educators</div>
+      <span class="tool-tag">Edu-Focused</span>
+    </div>
+    <div class="tool-card">
+      <span class="tool-icon">📚</span>
+      <div class="tool-name">TeachBetter.AI</div>
+      <div class="tool-desc">Smarter lesson design & teaching strategies</div>
+      <span class="tool-tag">Lesson Planning</span>
+    </div>
+    <div class="tool-card">
+      <span class="tool-icon">🛠️</span>
+      <div class="tool-name">Eduaide</div>
+      <div class="tool-desc">Generate resources, assessments & feedback fast</div>
+      <span class="tool-tag">Resources</span>
+    </div>
+    <div class="tool-card">
+      <span class="tool-icon">📓</span>
+      <div class="tool-name">NotebookLM</div>
+      <div class="tool-desc">Research, summarize & organize with Google AI</div>
+      <span class="tool-tag">Research</span>
+    </div>
+    <div class="tool-card">
+      <span class="tool-icon">💡</span>
+      <div class="tool-name">Claude</div>
+      <div class="tool-desc">Thoughtful writing, planning & classroom support</div>
+      <span class="tool-tag">Writing & Planning</span>
+    </div>
+    <div class="tool-card">
+      <span class="tool-icon">🤖</span>
+      <div class="tool-name">ChatGPT</div>
+      <div class="tool-desc">Lesson planning, writing prompts & more</div>
+      <span class="tool-tag">Beginner</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED VIDEO -->
+<section class="featured">
+  <div class="section-label">Featured Tutorial</div>
+  <div class="section-title">Watch: How to Use ChatGPT for Lesson Planning</div>
+  <div class="section-sub">Our most popular tutorial — learn how to build a full week of lesson plans in minutes.</div>
+  <div class="video-placeholder">
+    <div class="play-btn"><div class="play-icon"></div></div>
+    <h3>Getting Started with ChatGPT in the Classroom</h3>
+    <p>12 minutes &nbsp;•&nbsp; Beginner Friendly &nbsp;•&nbsp; All Grade Levels</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section>
+  <div class="section-label">Why TeachAI Hub</div>
+  <div class="section-title">Built by Educators, for Educators</div>
+  <div class="section-sub">We know teaching. We know AI. We made this just for you.</div>
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-icon">🎯</span>
+      <h3>Classroom-Focused</h3>
+      <p>Every tutorial is designed with real teaching scenarios — not generic tech demos.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">⚡</span>
+      <h3>Short & Practical</h3>
+      <p>Bite-sized videos you can watch on a planning period and use the same day.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🔄</span>
+      <h3>Always Updating</h3>
+      <p>AI tools change fast — we keep our tutorials current so you stay ahead.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🆓</span>
+      <h3>Completely Free</h3>
+      <p>No subscriptions, no paywalls. Every video is free for every teacher.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="section-label">Stay Updated</div>
+  <div class="section-title">Get New Tutorials in Your Inbox</div>
+  <div class="section-sub">We drop new AI tool tutorials regularly. Be the first to know.</div>
+  <div class="newsletter-form">
+    <input type="email" placeholder="your@school.edu"/>
+    <button class="btn-green">Subscribe Free</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="#">Home</a>
+    <a href="#">All Tools</a>
+    <a href="#">Video Library</a>
+    <a href="#">About Us</a>
+    <a href="#">Contact</a>
+  </div>
+  <p><strong>TeachAI Hub</strong> &copy; 2026 — Empowering Educators with AI</p>
+</footer>
+
+</body>
+</html>
